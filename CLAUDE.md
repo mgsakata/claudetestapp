@@ -41,3 +41,5 @@ This is a Django 6.0.7 project using a **config-as-package** layout: the Django 
 **Database**: PostgreSQL (configured in `config/settings.py` via decouple). There is no SQLite fallback.
 
 New Django apps should be created in the project root and registered in `INSTALLED_APPS` in [config/settings.py](config/settings.py). URL patterns for new apps are added to [config/urls.py](config/urls.py) using `include()`.
+
+**Deployment**: one container behind Caddy, built from the root `Dockerfile` and run with `deploy/compose.yml`. `deploy/deploy.sh` ships a change; see [docs/DEPLOY.md](docs/DEPLOY.md). In production the database comes from `DATABASE_URL`, which takes precedence over the `DB_*` variables.
