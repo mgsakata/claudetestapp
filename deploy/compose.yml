@@ -1,0 +1,39 @@
+# The site's stack on the server: one web container.
+#
+# Postgres and Caddy are shared services on the external `platform` network, so
+# DATABASE_URL in .env points at the container name `postgres`, and Caddy reaches the site
+# as claudetestapp-web:8000. No port is published: Docker bypasses the host firewall for
+# published ports, so one would be open to the internet.
+
+# Explicit because Compose would otherwise name the project after this folder, `deploy`.
+# Other apps on the server use that folder name too, and `up --remove-orphans` would then
+# remove their containers.
+name: claudetestapp
+
+services:
+  web:
+    image: claudetestapp
+    build:
+      context: ..
+    container_name: claudetestapp-web
+    env_file: ../.env
+    restart: unless-stopped
+    init: true
+    networks:
+      - platform
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "5"
+    healthcheck:
+      # The Host header is the first ALLOWED_HOSTS entry so the probe is not refused.
+      test: ["CMD", "python", "-c", "import os, urllib.request; host = os.environ.get('ALLOWED_HOSTS', 'localhost').split(',')[0].strip(); urllib.request.urlopen(urllib.request.Request('http://127.0.0.1:8000/', headers={'Host': host}), timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+
+networks:
+  platform:
+    external: true
