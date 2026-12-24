@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 
 {% block title %}Dog Slideshow — Claude Test Site{% endblock %}
-{% block version %}Dogs v1.1{% endblock %}
+{% block version %}Dogs v1.2{% endblock %}
 
 {% block extra_head %}
 <style>
@@ -112,7 +112,7 @@
     <h1 class="title is-2 mb-2">Dog Slideshow</h1>
     <p class="subtitle is-6 mb-6">
       Photos from <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a>
-      under Creative Commons licences &middot; every image individually reviewed
+      under Creative Commons licences &middot; each photo reviewed by Claude as of September 6, 2026
     </p>
 
     <div class="slideshow-wrap">
@@ -142,7 +142,7 @@
 const PHOTO_COUNT   = 30;
 const AUTO_INTERVAL = 3500;
 
-// Titles are a PINNED, MANUALLY REVIEWED list (see dogs/vetted_dogs.json).
+// Titles are a PINNED list, reviewed photo by photo (see dogs/vetted_dogs.json).
 // Do not swap this back to a live category query: "Quality images of dogs" is a
 // technical rating, not a content rating, and contains dead and injured animals.
 const VETTED = JSON.parse(document.getElementById('vetted-titles').textContent);

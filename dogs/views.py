@@ -9,7 +9,7 @@ VETTED_PATH = Path(__file__).resolve().parent / 'vetted_dogs.json'
 
 @lru_cache(maxsize=1)
 def vetted_titles():
-    """Commons file titles that have passed manual content review.
+    """Commons file titles that have passed content review (see VETTING.md).
 
     The slideshow draws only from this list. It is deliberately a pinned
     snapshot rather than a live category query: 'Quality images of dogs' is a
