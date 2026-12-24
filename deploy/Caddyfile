@@ -1,7 +1,0 @@
-# Caddy site block. Copy it into the server's Caddy sites folder and reload Caddy, which
-# issues the certificate itself and redirects plain http.
-
-play.artificiallysmart.com {
-	encode zstd gzip
-	reverse_proxy claudetestapp-web:8000
-}

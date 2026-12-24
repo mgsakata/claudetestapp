@@ -31,8 +31,7 @@ RUN DEBUG=False SECRET_KEY=collectstatic-build-only \
 EXPOSE 8000
 
 # Only Caddy can reach this port, over the Docker network, so its forwarded headers are
-# trusted. That is how Django knows a request arrived over https, which the admin
-# sign-in's CSRF check depends on.
+# trusted. That is how Django knows a request arrived over https.
 CMD ["gunicorn", "config.wsgi", \
      "--bind", "0.0.0.0:8000", "--workers", "2", \
      "--forwarded-allow-ips", "*", "--access-logfile", "-", \
