@@ -1,7 +1,10 @@
 # Dog slideshow — image vetting
 
 The slideshow draws **only** from `vetted_dogs.json`, a pinned list of Wikimedia
-Commons file titles that were reviewed by hand.
+Commons file titles. Claude reviewed each photo individually.
+
+**Reviewed as of:** September 6, 2026. That is when the finished list was committed; the
+exact day of the review wasn't recorded.
 
 ## Why the list is pinned
 
@@ -82,3 +85,5 @@ Commons keeps growing, so this snapshot goes stale rather than wrong — new pho
 simply never appear. To add more, repeat the audit: pull the current pool, diff it
 against `vetted_dogs.json`, and review only the new titles **visually** before
 appending them. Do not re-point the template at a live category query.
+
+Then update the review date here and on the page (`dogs/templates/dogs/index.html`).
